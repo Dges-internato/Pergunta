@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Pergunta</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #3e2723, #5d4037, #8d6e63);
+      color: #fff8f0;
+    }
+
+    .container {
+      text-align: center;
+      background: rgba(0,0,0,0.2);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .botoes {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      background: #6d4c41;
+      color: #fff8f0;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #8d6e63;
+    }
+
+    #nao {
+      position: static; /* começa alinhado com o Sim */
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Me manda foto sorrindo hoje?</h1>
+  <div class="botoes">
+    <button onclick="aceitou()">Sim</button>
+    <button id="nao" onmouseover="fugir()">Não</button>
+  </div>
+</div>
+
+<script>
+  function fugir() {
+    const btn = document.getElementById('nao');
+
+    // na primeira fuga, tira do fluxo do flex
+    if (btn.style.position !== 'absolute') {
+      btn.style.position = 'fixed';
+    }
+
+    const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+
+    btn.style.left = x + 'px';
+    btn.style.top = y + 'px';
+  }
+
+  function aceitou() {
+    window.location.href = "obrigado.html";
+  }
+</script>
+
+</body>
+</html>
+
